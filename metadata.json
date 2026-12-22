@@ -1,0 +1,6 @@
+{
+  "name": "TNPC SESE | IIT Kharagpur",
+  "description": "Training & Placement Cell, School of Energy Science & Engineering (SESE), Indian Institute of Technology Kharagpur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
