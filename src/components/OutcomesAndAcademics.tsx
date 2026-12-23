@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import {
+  ArrowRight,
   BatteryCharging,
   Building2,
   Cpu,
@@ -27,10 +28,12 @@ import {
   WHY_HIRE_US,
 } from '../data/seseData';
 import type { ExpertiseItem, PackageHighlight } from '../data/seseData';
+import { getRouteHref } from '../hooks/useHashRoute';
 import { useCountUp, useInViewOnce, useTiltTransform } from '../hooks/useMotion';
 import { DonutChartCard } from './DonutChartCard';
+import { PageHeader } from './PageHeader';
 
-interface SectionProps {
+interface PageProps {
   reduced: boolean;
 }
 
@@ -110,75 +113,85 @@ function PackageCard({
 
 const RESEARCH_ACCENTS = ['#116A43', '#1684A7', '#E69119', '#0C3B78', '#3D8E33', '#4EA8DE'];
 
-export function AboutAndCapabilities({ reduced }: SectionProps) {
+export function AboutSchoolContent() {
   const [aboutRef, aboutInView] = useInViewOnce<HTMLDivElement>();
-  const [expRef, expInView] = useInViewOnce<HTMLDivElement>();
-  const [equipRef, equipInView] = useInViewOnce<HTMLDivElement>();
-
-  void reduced;
 
   return (
-    <>
-      <section id="about" className="section section-canvas">
-        <div ref={aboutRef} className={`container${aboutInView ? ' is-visible' : ''}`}>
-          <div className="section-head reveal-block">
-            <p className="eyebrow eyebrow-green">01 / About Us</p>
-            <h2 className="section-title">About the School</h2>
+    <section className="section section-canvas">
+      <div ref={aboutRef} className={`container${aboutInView ? ' is-visible' : ''}`}>
+        <div className="section-head reveal-block">
+          <p className="eyebrow eyebrow-green">01 / Our Story</p>
+          <h2 className="section-title">About the School</h2>
+        </div>
+
+        <div className="about-grid">
+          <div className="about-prose-card reveal-block">
+            <div className="about-prose">
+              <p>
+                School of Energy Science &amp; Engineering (SESE) was founded in 2013 at IIT
+                Kharagpur to inspire innovation, collaboration, and awareness in the field of
+                energy technologies. It brings together passionate students, researchers, and
+                professionals for shaping a cleaner and energy-secure future.
+              </p>
+              <p>
+                The School serves as a national and international hub for interdisciplinary energy
+                research, technology demonstration, and academic excellence. By integrating
+                research inputs from foundational engineering and science departments, SESE
+                delivers comprehensive solutions spanning renewable energy generation, energy
+                storage, grid integration, and clean energy conversion.
+              </p>
+            </div>
+            <div className="about-pillars-line">
+              Renewable Energy Generation · Energy Storage · Grid Integration · Clean Energy
+              Conversion
+            </div>
           </div>
 
-          <div className="about-grid">
-            <div className="about-prose-card reveal-block">
-              <div className="about-prose">
-                <p>
-                  School of Energy Science &amp; Engineering (SESE) was founded in 2013 at IIT
-                  Kharagpur to inspire innovation, collaboration, and awareness in the field of
-                  energy technologies. It brings together passionate students, researchers, and
-                  professionals for shaping a cleaner and energy-secure future.
-                </p>
-                <p>
-                  The School serves as a national and international hub for interdisciplinary energy
-                  research, technology demonstration, and academic excellence. By integrating
-                  research inputs from foundational engineering and science departments, SESE
-                  delivers comprehensive solutions spanning renewable energy generation, energy
-                  storage, grid integration, and clean energy conversion.
-                </p>
-              </div>
-              <div className="about-pillars-line">
-                Renewable Energy Generation · Energy Storage · Grid Integration · Clean Energy
-                Conversion
-              </div>
-            </div>
-
-            <div className="why-column">
-              <h3 className="why-heading reveal-block">Why Hire Us</h3>
-              <div className="why-grid">
-                {WHY_HIRE_US.map((item, idx) => (
+          <div className="why-column">
+            <h3 className="why-heading reveal-block">Why Hire Us</h3>
+            <div className="why-grid">
+              {WHY_HIRE_US.map((item, idx) => (
+                <div
+                  key={item.title}
+                  style={{ transitionDelay: `${idx * 70}ms` }}
+                  className="why-card stagger-item"
+                >
                   <div
-                    key={item.title}
-                    style={{ transitionDelay: `${idx * 70}ms` }}
-                    className="why-card stagger-item"
+                    className="icon-tile"
+                    style={{ backgroundColor: item.iconBg }}
+                    aria-hidden="true"
                   >
-                    <div
-                      className="icon-tile"
-                      style={{ backgroundColor: item.iconBg }}
-                      aria-hidden="true"
-                    >
-                      <WhyIcon name={item.iconName} />
-                    </div>
-                    <h4>{item.title}</h4>
+                    <WhyIcon name={item.iconName} />
                   </div>
-                ))}
-              </div>
+                  <h4>{item.title}</h4>
+                </div>
+              ))}
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <section id="expertise" className="section section-band">
+export function ExpertisePage() {
+  const [expRef, expInView] = useInViewOnce<HTMLDivElement>();
+  const [equipRef, equipInView] = useInViewOnce<HTMLDivElement>();
+
+  return (
+    <>
+      <PageHeader
+        crumb="Expertise"
+        eyebrow="02 / Capabilities & Infrastructure"
+        title="Technical Expertise & Labs"
+        description="Core interdisciplinary competencies and sixteen specialized instruments supporting hands-on experimentation across four dedicated energy research facilities."
+      />
+
+      <section className="section section-canvas">
         <div className="container">
           <div ref={expRef} className={expInView ? 'is-visible' : ''}>
             <div className="section-head reveal-block">
-              <p className="eyebrow eyebrow-teal">02 / Capabilities</p>
+              <p className="eyebrow eyebrow-teal">Core Competencies</p>
               <h2 className="section-title">Key Technical Expertise</h2>
             </div>
 
@@ -204,34 +217,59 @@ export function AboutAndCapabilities({ reduced }: SectionProps) {
               ))}
             </div>
           </div>
+        </div>
+      </section>
 
-          <div
-            ref={equipRef}
-            className={`equipment-block${equipInView ? ' is-visible' : ''}`}
-          >
-            <h3 className="subsection-title reveal-block">Research Equipment</h3>
-            <p className="subsection-note reveal-block">
+      <section className="section section-band">
+        <div ref={equipRef} className={`container${equipInView ? ' is-visible' : ''}`}>
+          <div className="section-head reveal-block">
+            <p className="eyebrow eyebrow-green">Laboratory Infrastructure</p>
+            <h2 className="section-title">Research Equipment</h2>
+            <p className="section-subtitle">
               Sixteen specialized instruments across four experimental facilities.
             </p>
+          </div>
 
-            <div className="equipment-grid">
-              {RESEARCH_EQUIPMENT.map((group, idx) => (
-                <div
-                  key={group.category}
-                  style={{
-                    borderTopColor: group.accentColor,
-                    transitionDelay: `${idx * 70}ms`,
-                  }}
-                  className="list-card stagger-item"
-                >
-                  <h4>{group.category}</h4>
-                  <ul className="clean-list">
-                    {group.items.map((equip) => (
-                      <li key={equip}>{equip}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+          <div className="equipment-grid">
+            {RESEARCH_EQUIPMENT.map((group, idx) => (
+              <div
+                key={group.category}
+                style={{
+                  borderTopColor: group.accentColor,
+                  transitionDelay: `${idx * 70}ms`,
+                }}
+                className="list-card stagger-item"
+              >
+                <h3>{group.category}</h3>
+                <ul className="clean-list">
+                  {group.items.map((equip) => (
+                    <li key={equip}>{equip}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="cross-link-section">
+        <div className="container">
+          <div className="cross-link-panel">
+            <div className="cross-link-copy">
+              <h3>See how these capabilities translate into courses and careers</h3>
+              <p>
+                Explore the MTech Renewable Energy Technologies curriculum or review placement
+                statistics from recent cohorts.
+              </p>
+            </div>
+            <div className="cross-link-row">
+              <a href={getRouteHref('curriculum')} className="cross-link-btn">
+                Curriculum &amp; Research
+                <ArrowRight size={15} />
+              </a>
+              <a href={getRouteHref('outcomes')} className="cross-link-btn is-secondary">
+                Career Outcomes
+              </a>
             </div>
           </div>
         </div>
@@ -240,24 +278,28 @@ export function AboutAndCapabilities({ reduced }: SectionProps) {
   );
 }
 
-export function OutcomesAndAcademics({ reduced }: SectionProps) {
-  const [outcomesRef, outcomesInView] = useInViewOnce<HTMLDivElement>(0.1);
-  const [chartsRef, chartsInView] = useInViewOnce<HTMLDivElement>(0.08);
-  const [rolesRef, rolesInView] = useInViewOnce<HTMLDivElement>(0.1);
-  const [currRef, currInView] = useInViewOnce<HTMLDivElement>(0.1);
-  const [swRef, swInView] = useInViewOnce<HTMLDivElement>(0.1);
+export function OutcomesPage({ reduced }: PageProps) {
+  const [outcomesRef, outcomesInView] = useInViewOnce<HTMLDivElement>(0.08);
+  const [chartsRef, chartsInView] = useInViewOnce<HTMLDivElement>(0.06);
+  const [rolesRef, rolesInView] = useInViewOnce<HTMLDivElement>(0.08);
 
   return (
     <>
-      <section id="outcomes" className="section section-canvas">
+      <PageHeader
+        crumb="Outcomes"
+        eyebrow="03 / Batch Profile & Placements"
+        title="Career Outcomes (2020–26)"
+        description="Package highlights, interdisciplinary cohort composition, work experience metrics, and target roles recruited across clean energy and technology sectors."
+      />
+
+      <section className="section section-canvas">
         <div className="container">
           <div ref={outcomesRef} className={outcomesInView ? 'is-visible' : ''}>
             <div className="section-head section-head-center reveal-block">
-              <p className="eyebrow eyebrow-green">03 / Batch Profile &amp; Placements</p>
-              <h2 className="section-title">Career Outcomes (2020&ndash;26)</h2>
+              <p className="eyebrow eyebrow-green">Compensation Snapshot</p>
+              <h2 className="section-title">Package Highlights</h2>
               <p className="section-subtitle">
-                Package highlights, interdisciplinary cohort composition, work experience, and
-                recruiter domains.
+                Placement outcomes across recruiting cycles from 2020 to 2026.
               </p>
             </div>
 
@@ -328,6 +370,45 @@ export function OutcomesAndAcademics({ reduced }: SectionProps) {
         </div>
       </section>
 
+      <section className="cross-link-section is-band">
+        <div className="container">
+          <div className="cross-link-panel">
+            <div className="cross-link-copy">
+              <h3>Interested in recruiting from our next batch?</h3>
+              <p>
+                View organizations that have partnered with SESE or connect directly with the
+                Training &amp; Placement Cell.
+              </p>
+            </div>
+            <div className="cross-link-row">
+              <a href={getRouteHref('recruiters')} className="cross-link-btn">
+                Past Recruiters
+                <ArrowRight size={15} />
+              </a>
+              <a href={getRouteHref('contact')} className="cross-link-btn is-secondary">
+                Contact TNPC
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function CurriculumPage() {
+  const [currRef, currInView] = useInViewOnce<HTMLDivElement>(0.08);
+  const [swRef, swInView] = useInViewOnce<HTMLDivElement>(0.08);
+
+  return (
+    <>
+      <PageHeader
+        crumb="Curriculum"
+        eyebrow="04 / Academics & Research"
+        title="Curriculum, Softwares & Research"
+        description="Structured coursework, computational tools, and active research themes under the MTech in Renewable Energy Technologies program."
+      />
+
       <figure className="editorial-figure">
         <div className="editorial-frame">
           <img
@@ -343,14 +424,14 @@ export function OutcomesAndAcademics({ reduced }: SectionProps) {
         </figcaption>
       </figure>
 
-      <section id="curriculum" className="section section-band section-spaced">
+      <section className="section section-band section-spaced">
         <div className="container">
           <div ref={currRef} className={currInView ? 'is-visible' : ''}>
             <div className="section-head reveal-block">
-              <p className="eyebrow eyebrow-teal">04 / Academics &amp; Research</p>
-              <h2 className="section-title">Curriculum, Softwares &amp; Research Areas</h2>
+              <p className="eyebrow eyebrow-teal">Academic Structure</p>
+              <h2 className="section-title">MTech, Renewable Energy Technologies</h2>
               <p className="program-note">
-                Program: <strong>MTech, Renewable Energy Technologies</strong>
+                Core modules, electives, and thesis progression across four semesters.
               </p>
             </div>
 
@@ -406,6 +487,29 @@ export function OutcomesAndAcademics({ reduced }: SectionProps) {
                   {area}
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="cross-link-section">
+        <div className="container">
+          <div className="cross-link-panel">
+            <div className="cross-link-copy">
+              <h3>Research extending across global and national institutions</h3>
+              <p>
+                Discover SESE&apos;s international university, industry, IIT, and PSU
+                collaborations, or explore laboratory equipment.
+              </p>
+            </div>
+            <div className="cross-link-row">
+              <a href={getRouteHref('collaborations')} className="cross-link-btn">
+                Global Footprint
+                <ArrowRight size={15} />
+              </a>
+              <a href={getRouteHref('expertise')} className="cross-link-btn is-secondary">
+                Expertise &amp; Labs
+              </a>
             </div>
           </div>
         </div>

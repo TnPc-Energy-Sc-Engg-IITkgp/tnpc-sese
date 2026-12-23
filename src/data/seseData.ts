@@ -1,3 +1,5 @@
+import type { PageRoute } from '../hooks/useHashRoute';
+
 export interface StatItem {
   value: number;
   suffix?: string;
@@ -46,13 +48,88 @@ export interface FootprintGroup {
   partners: string[];
 }
 
-export const NAV_LINKS = [
-  { href: '#about', label: 'About' },
-  { href: '#expertise', label: 'Expertise' },
-  { href: '#outcomes', label: 'Outcomes' },
-  { href: '#curriculum', label: 'Curriculum' },
-  { href: '#recruiters', label: 'Recruiters' },
-] as const;
+export interface NavItem {
+  route: PageRoute;
+  label: string;
+}
+
+export interface DirectoryCardItem {
+  route: PageRoute;
+  kicker: string;
+  title: string;
+  description: string;
+  accentColor: string;
+}
+
+export const NAV_LINKS: NavItem[] = [
+  { route: 'about', label: 'About' },
+  { route: 'expertise', label: 'Expertise' },
+  { route: 'outcomes', label: 'Outcomes' },
+  { route: 'curriculum', label: 'Curriculum' },
+  { route: 'recruiters', label: 'Recruiters' },
+];
+
+export const FOOTER_LINKS: NavItem[] = [
+  { route: 'home', label: 'Home' },
+  { route: 'about', label: 'About Us' },
+  { route: 'expertise', label: 'Expertise' },
+  { route: 'outcomes', label: 'Outcomes' },
+  { route: 'curriculum', label: 'Curriculum' },
+  { route: 'collaborations', label: 'Collaborations' },
+  { route: 'recruiters', label: 'Recruiters' },
+  { route: 'contact', label: 'Contact' },
+];
+
+export const HOME_DIRECTORY: DirectoryCardItem[] = [
+  {
+    route: 'about',
+    kicker: '01 · About & Leadership',
+    title: 'About Us & Head of School',
+    description:
+      'Founded in 2013 at IIT Kharagpur. Meet our Chairperson, Dr. Chirodeep Bakli, and explore why recruiters hire from SESE.',
+    accentColor: '#116A43',
+  },
+  {
+    route: 'expertise',
+    kicker: '02 · Capabilities',
+    title: 'Technical Expertise & Labs',
+    description:
+      'Six core engineering competencies and sixteen specialized instruments across four experimental facilities.',
+    accentColor: '#1684A7',
+  },
+  {
+    route: 'outcomes',
+    kicker: '03 · 2020–26 Batch',
+    title: 'Career Outcomes',
+    description:
+      'Package highlights, interactive background and domain charts, work experience breakdown, and key job roles.',
+    accentColor: '#E69119',
+  },
+  {
+    route: 'curriculum',
+    kicker: '04 · Academics',
+    title: 'Curriculum & Research',
+    description:
+      'MTech Renewable Energy Technologies coursework, eight simulation tools, and twelve active research domains.',
+    accentColor: '#0C3B78',
+  },
+  {
+    route: 'collaborations',
+    kicker: '05 · Global Footprint',
+    title: 'Collaborations',
+    description:
+      'Filterable network of international universities, government regulatory bodies, partner IITs, and PSUs.',
+    accentColor: '#3D8E33',
+  },
+  {
+    route: 'recruiters',
+    kicker: '06 · Industry Partners',
+    title: 'Past Recruiters',
+    description:
+      'Twenty-two recruiting organizations spanning automotive, energy storage, renewables, consulting, and technology.',
+    accentColor: '#4EA8DE',
+  },
+];
 
 export const MARQUEE_TOPICS = [
   'Solar Energy',

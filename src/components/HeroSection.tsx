@@ -1,8 +1,10 @@
+import type { CSSProperties } from 'react';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { useRef } from 'react';
 import heroBackdrop from '../assets/images/sese_hero_backdrop_1797946994879.jpg';
-import { CONTACT_INFO, MARQUEE_TOPICS, SCHOOL_STATS } from '../data/seseData';
+import { CONTACT_INFO, HOME_DIRECTORY, MARQUEE_TOPICS, SCHOOL_STATS } from '../data/seseData';
 import type { StatItem } from '../data/seseData';
+import { getRouteHref } from '../hooks/useHashRoute';
 import { useCountUp, useInViewOnce, useTiltTransform } from '../hooks/useMotion';
 import { EnergyNetworkCanvas } from './EnergyNetworkCanvas';
 
@@ -41,10 +43,11 @@ function StatCounterCard({
 export function HeroSection({ reduced }: HeroSectionProps) {
   const heroRef = useRef<HTMLElement | null>(null);
   const [statsRef, statsInView] = useInViewOnce<HTMLDivElement>(0.2);
+  const [dirRef, dirInView] = useInViewOnce<HTMLDivElement>(0.08);
 
   return (
     <>
-      <section id="home" ref={heroRef} className="hero">
+      <section ref={heroRef} className="hero">
         <img
           src={heroBackdrop}
           alt="Modern solar-integrated energy science research building at dusk"
@@ -84,12 +87,12 @@ export function HeroSection({ reduced }: HeroSectionProps) {
             </p>
 
             <div className="hero-cta-row hero-enter" style={{ animationDelay: '430ms' }}>
-              <a href="#outcomes" className="btn-primary btn-shine">
+              <a href={getRouteHref('outcomes')} className="btn-primary btn-shine">
                 Explore Outcomes
                 <ArrowRight size={16} />
               </a>
 
-              <a href="#recruiters" className="btn-glass">
+              <a href={getRouteHref('recruiters')} className="btn-glass">
                 Past Recruiters
               </a>
 
@@ -138,6 +141,45 @@ export function HeroSection({ reduced }: HeroSectionProps) {
               reduced={reduced}
             />
           ))}
+        </div>
+      </section>
+
+      <section className="section section-canvas">
+        <div ref={dirRef} className={`container${dirInView ? ' is-visible' : ''}`}>
+          <div className="section-head section-head-center reveal-block">
+            <p className="eyebrow eyebrow-green">Explore SESE</p>
+            <h2 className="section-title">Browse Every Section</h2>
+            <p className="section-subtitle">
+              Navigate directly to our academic profile, lab infrastructure, placement outcomes,
+              global partnerships, and contact details.
+            </p>
+          </div>
+
+          <div className="directory-grid">
+            {HOME_DIRECTORY.map((item, idx) => (
+              <a
+                key={item.route}
+                href={getRouteHref(item.route)}
+                style={
+                  {
+                    '--dir-accent': item.accentColor,
+                    transitionDelay: `${idx * 55}ms`,
+                  } as CSSProperties
+                }
+                className="directory-card stagger-item"
+              >
+                <div>
+                  <p className="directory-kicker">{item.kicker}</p>
+                  <h3 className="directory-title">{item.title}</h3>
+                  <p className="directory-desc">{item.description}</p>
+                </div>
+                <span className="directory-link-row">
+                  Explore page
+                  <ArrowRight size={15} aria-hidden="true" />
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
     </>

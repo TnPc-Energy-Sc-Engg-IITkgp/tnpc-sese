@@ -1,17 +1,19 @@
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { NAV_LINKS } from '../data/seseData';
+import { getRouteHref } from '../hooks/useHashRoute';
+import type { PageRoute } from '../hooks/useHashRoute';
 
 interface NavbarProps {
   isDark: boolean;
   onToggleTheme: () => void;
+  activeRoute: PageRoute;
 }
 
-export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
+export function Navbar({ isDark, onToggleTheme, activeRoute }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState('');
 
   useEffect(() => {
     const onScroll = () => {
@@ -23,30 +25,12 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
 
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!('IntersectionObserver' in window)) return;
-    const ids = NAV_LINKS.map((item) => item.href.replace('#', ''));
-    const sections = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: '-32% 0px -58% 0px' }
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
-  }, []);
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [activeRoute]);
 
   return (
     <>
@@ -58,17 +42,25 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
 
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <div className="container nav-inner">
-          <a href="#home" className="brand-link">
+          <a
+            href={getRouteHref('home')}
+            onClick={() => setMenuOpen(false)}
+            aria-current={activeRoute === 'home' ? 'page' : undefined}
+            className="brand-link"
+          >
             TNPC SESE
           </a>
 
           <nav aria-label="Primary navigation" className="nav-desktop">
             {NAV_LINKS.map((link) => {
-              const isActive = activeId === link.href.slice(1);
+              const isActive =
+                activeRoute === link.route ||
+                (link.route === 'recruiters' && activeRoute === 'collaborations');
               return (
                 <a
-                  key={link.href}
-                  href={link.href}
+                  key={link.route}
+                  href={getRouteHref(link.route)}
+                  aria-current={activeRoute === link.route ? 'page' : undefined}
                   className={`nav-link${isActive ? ' is-active' : ''}`}
                 >
                   {link.label}
@@ -89,7 +81,12 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
               {isDark ? <Sun size={16} /> : <Moon size={16} />}
             </button>
 
-            <a href="#contact" className="nav-cta btn-shine">
+            <a
+              href={getRouteHref('contact')}
+              onClick={() => setMenuOpen(false)}
+              aria-current={activeRoute === 'contact' ? 'page' : undefined}
+              className="nav-cta btn-shine"
+            >
               Contact Us
             </a>
 
@@ -108,19 +105,37 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
         {menuOpen && (
           <nav aria-label="Mobile navigation" className="nav-mobile">
             <div className="nav-mobile-list">
+              <a
+                href={getRouteHref('home')}
+                onClick={() => setMenuOpen(false)}
+                aria-current={activeRoute === 'home' ? 'page' : undefined}
+                className={`nav-mobile-link${activeRoute === 'home' ? ' is-active' : ''}`}
+              >
+                Home
+              </a>
               {NAV_LINKS.map((link) => (
                 <a
-                  key={link.href}
-                  href={link.href}
+                  key={link.route}
+                  href={getRouteHref(link.route)}
                   onClick={() => setMenuOpen(false)}
-                  className="nav-mobile-link"
+                  aria-current={activeRoute === link.route ? 'page' : undefined}
+                  className={`nav-mobile-link${activeRoute === link.route ? ' is-active' : ''}`}
                 >
                   {link.label}
                 </a>
               ))}
               <a
-                href="#contact"
+                href={getRouteHref('collaborations')}
                 onClick={() => setMenuOpen(false)}
+                aria-current={activeRoute === 'collaborations' ? 'page' : undefined}
+                className={`nav-mobile-link${activeRoute === 'collaborations' ? ' is-active' : ''}`}
+              >
+                Collaborations
+              </a>
+              <a
+                href={getRouteHref('contact')}
+                onClick={() => setMenuOpen(false)}
+                aria-current={activeRoute === 'contact' ? 'page' : undefined}
                 className="nav-mobile-cta"
               >
                 Contact Us

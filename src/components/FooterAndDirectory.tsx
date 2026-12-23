@@ -1,7 +1,9 @@
-import { ArrowUp, Check, Copy, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUp, Check, Copy, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { CONTACT_INFO, GLOBAL_FOOTPRINT, NAV_LINKS, PAST_RECRUITERS } from '../data/seseData';
+import { CONTACT_INFO, FOOTER_LINKS, GLOBAL_FOOTPRINT, PAST_RECRUITERS } from '../data/seseData';
+import { getRouteHref } from '../hooks/useHashRoute';
 import { useInViewOnce } from '../hooks/useMotion';
+import { PageHeader } from './PageHeader';
 
 type FilterScope = 'all' | 'international' | 'national';
 
@@ -11,11 +13,67 @@ const FILTER_OPTIONS: { value: FilterScope; label: string }[] = [
   { value: 'national', label: 'National' },
 ];
 
-export function CollaborationsAndRecruiters() {
+export function HeadOfSchoolSection() {
+  const [leaderRef, leaderInView] = useInViewOnce<HTMLDivElement>(0.1);
+
+  return (
+    <section className="section section-band">
+      <div ref={leaderRef} className={`container${leaderInView ? ' is-visible' : ''}`}>
+        <div className="section-head reveal-block">
+          <p className="eyebrow eyebrow-teal">02 / Leadership</p>
+          <h2 className="section-title">Head of School</h2>
+        </div>
+
+        <article className="leader-card reveal-block">
+          <div className="leader-avatar-col">
+            <div aria-label="Dr. Chirodeep Bakli monogram" className="leader-avatar">
+              CB
+            </div>
+            <p className="leader-role">Chairperson, SESE</p>
+          </div>
+
+          <div>
+            <h3 className="leader-name">Dr. Chirodeep Bakli</h3>
+            <p className="leader-subtitle">
+              Associate Professor &amp; Chairperson, School of Energy Science &amp; Engineering
+            </p>
+            <p className="leader-bio">
+              Dr. Chirodeep Bakli is an Associate Professor and current Chairperson of the School
+              of Energy Science &amp; Engineering (SESE) at the Indian Institute of Technology
+              Kharagpur. He heads the Thermofluidics &amp; Nanotechnology for Sustainable Energy
+              Systems (TeNSoRE) research lab. His research bridges fundamental thermal-fluid
+              sciences, nanoscale transport physics, and functional materials to solve critical
+              challenges in renewable energy and clean technology.
+            </p>
+
+            <div className="leader-lab">
+              <strong>Research Laboratory: </strong>
+              <span>
+                Thermofluidics &amp; Nanotechnology for Sustainable Energy Systems (TeNSoRE)
+              </span>
+            </div>
+
+            <div className="leader-actions">
+              <a href={`mailto:${CONTACT_INFO.chairpersonEmail}`} className="btn-chip">
+                <Mail size={14} />
+                {CONTACT_INFO.chairpersonEmail}
+              </a>
+              <a href={`tel:${CONTACT_INFO.chairpersonPhone}`} className="btn-chip tabular">
+                <Phone size={14} />
+                {CONTACT_INFO.chairpersonPhone}
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+export function CollaborationsPage() {
   const [filter, setFilter] = useState<FilterScope>('all');
   const [filterKey, setFilterKey] = useState(0);
-  const [fpRef, fpInView] = useInViewOnce<HTMLDivElement>(0.08);
-  const [recRef, recInView] = useInViewOnce<HTMLDivElement>(0.08);
+  const [fpRef, fpInView] = useInViewOnce<HTMLDivElement>(0.06);
 
   const visibleGroups = GLOBAL_FOOTPRINT.filter(
     (group) => filter === 'all' || group.scope === filter
@@ -28,15 +86,21 @@ export function CollaborationsAndRecruiters() {
 
   return (
     <>
-      <section id="footprint" className="section section-canvas">
+      <PageHeader
+        crumb="Collaborations"
+        eyebrow="05 / Global Footprint"
+        title="Global & National Collaborations"
+        description="International universities, research centers, government agencies, IITs, and PSUs actively collaborating with the School of Energy Science & Engineering."
+      />
+
+      <section className="section section-canvas">
         <div ref={fpRef} className={`container${fpInView ? ' is-visible' : ''}`}>
           <div className="footprint-header-row">
             <div className="section-head reveal-block">
-              <p className="eyebrow eyebrow-green">05 / Collaborations</p>
+              <p className="eyebrow eyebrow-green">Partner Network</p>
               <h2 className="section-title">Global Footprint</h2>
               <p className="section-subtitle">
-                International universities, industry partners, government bodies, IITs, and PSUs
-                collaborating with SESE.
+                Filter partners by international or national research collaborations.
               </p>
             </div>
 
@@ -86,13 +150,51 @@ export function CollaborationsAndRecruiters() {
         </div>
       </section>
 
-      <section id="recruiters" className="section section-band">
+      <section className="cross-link-section is-band">
+        <div className="container">
+          <div className="cross-link-panel">
+            <div className="cross-link-copy">
+              <h3>Explore our industry recruiting partners</h3>
+              <p>
+                See the organizations across automotive, energy storage, renewables, technology,
+                and consulting that hire SESE graduates.
+              </p>
+            </div>
+            <div className="cross-link-row">
+              <a href={getRouteHref('recruiters')} className="cross-link-btn">
+                Past Recruiters
+                <ArrowRight size={15} />
+              </a>
+              <a href={getRouteHref('contact')} className="cross-link-btn is-secondary">
+                Partner With Us
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function RecruitersPage() {
+  const [recRef, recInView] = useInViewOnce<HTMLDivElement>(0.06);
+
+  return (
+    <>
+      <PageHeader
+        crumb="Recruiters"
+        eyebrow="06 / Industry Partners"
+        title="Past Recruiters"
+        description="Leading organizations across automotive, energy storage, renewables, technology, and consulting that have recruited from SESE."
+      />
+
+      <section className="section section-canvas">
         <div ref={recRef} className={`container${recInView ? ' is-visible' : ''}`}>
           <div className="section-head section-head-center reveal-block">
-            <p className="eyebrow eyebrow-teal">06 / Industry Partners</p>
-            <h2 className="section-title">Past Recruiters</h2>
+            <p className="eyebrow eyebrow-teal">22 Recruiting Organizations</p>
+            <h2 className="section-title">Companies That Hire From SESE</h2>
             <p className="section-subtitle">
-              Leading organizations across automotive, energy storage, renewables, technology, and
+              Spanning electric mobility, battery engineering, solar, grid analytics, and energy
               consulting.
             </p>
           </div>
@@ -111,21 +213,35 @@ export function CollaborationsAndRecruiters() {
           </div>
         </div>
       </section>
+
+      <section className="cross-link-section is-band">
+        <div className="container">
+          <div className="cross-link-panel">
+            <div className="cross-link-copy">
+              <h3>See global collaborations and placement statistics</h3>
+              <p>
+                Review our academic and PSU partnerships or inspect detailed batch outcome charts.
+              </p>
+            </div>
+            <div className="cross-link-row">
+              <a href={getRouteHref('collaborations')} className="cross-link-btn">
+                Global Footprint
+                <ArrowRight size={15} />
+              </a>
+              <a href={getRouteHref('outcomes')} className="cross-link-btn is-secondary">
+                Career Outcomes
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
 
-export function LeadershipContactAndFooter() {
+export function ContactPage() {
   const [copied, setCopied] = useState(false);
-  const [showTop, setShowTop] = useState(false);
-  const [leaderRef, leaderInView] = useInViewOnce<HTMLDivElement>(0.12);
-  const [contactRef, contactInView] = useInViewOnce<HTMLDivElement>(0.12);
-
-  useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 520);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const [contactRef, contactInView] = useInViewOnce<HTMLDivElement>(0.08);
 
   const handleCopyEmail = async () => {
     try {
@@ -144,67 +260,15 @@ export function LeadershipContactAndFooter() {
 
   return (
     <>
-      <section id="leadership" className="section section-canvas">
-        <div ref={leaderRef} className={`container${leaderInView ? ' is-visible' : ''}`}>
-          <div className="section-head reveal-block">
-            <p className="eyebrow eyebrow-green">07 / Leadership</p>
-            <h2 className="section-title">Head of School</h2>
-          </div>
+      <PageHeader
+        crumb="Contact"
+        eyebrow="07 / Get in Touch"
+        title="Contact TNPC SESE"
+        description="Reach out to the Training & Placement Cell at the School of Energy Science & Engineering for campus placements, internships, and industry collaborations."
+      />
 
-          <article className="leader-card reveal-block">
-            <div className="leader-avatar-col">
-              <div aria-label="Dr. Chirodeep Bakli monogram" className="leader-avatar">
-                CB
-              </div>
-              <p className="leader-role">Chairperson, SESE</p>
-            </div>
-
-            <div>
-              <h3 className="leader-name">Dr. Chirodeep Bakli</h3>
-              <p className="leader-subtitle">
-                Associate Professor &amp; Chairperson, School of Energy Science &amp; Engineering
-              </p>
-              <p className="leader-bio">
-                Dr. Chirodeep Bakli is an Associate Professor and current Chairperson of the School
-                of Energy Science &amp; Engineering (SESE) at the Indian Institute of Technology
-                Kharagpur. He heads the Thermofluidics &amp; Nanotechnology for Sustainable Energy
-                Systems (TeNSoRE) research lab. His research bridges fundamental thermal-fluid
-                sciences, nanoscale transport physics, and functional materials to solve critical
-                challenges in renewable energy and clean technology.
-              </p>
-
-              <div className="leader-lab">
-                <strong>Research Laboratory: </strong>
-                <span>
-                  Thermofluidics &amp; Nanotechnology for Sustainable Energy Systems (TeNSoRE)
-                </span>
-              </div>
-
-              <div className="leader-actions">
-                <a href={`mailto:${CONTACT_INFO.chairpersonEmail}`} className="btn-chip">
-                  <Mail size={14} />
-                  {CONTACT_INFO.chairpersonEmail}
-                </a>
-                <a href={`tel:${CONTACT_INFO.chairpersonPhone}`} className="btn-chip tabular">
-                  <Phone size={14} />
-                  {CONTACT_INFO.chairpersonPhone}
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="contact" className="section section-band section-top-border">
+      <section className="section section-canvas">
         <div ref={contactRef} className={`container${contactInView ? ' is-visible' : ''}`}>
-          <div className="section-head reveal-block">
-            <p className="eyebrow eyebrow-teal">08 / Get in Touch</p>
-            <h2 className="section-title">Contact Us</h2>
-            <p className="section-subtitle">
-              Reach out for campus placements, internships, and industry collaborations.
-            </p>
-          </div>
-
           <div className="contact-grid">
             <div className="contact-card stagger-item">
               <div className="icon-tile" style={{ backgroundColor: '#116A43' }}>
@@ -285,6 +349,44 @@ export function LeadershipContactAndFooter() {
         </div>
       </section>
 
+      <section className="cross-link-section is-band">
+        <div className="container">
+          <div className="cross-link-panel">
+            <div className="cross-link-copy">
+              <h3>Want to speak with the School Chairperson?</h3>
+              <p>
+                Find Dr. Chirodeep Bakli&apos;s leadership profile, TeNSoRE lab overview, and
+                direct office contact details on the About Us page.
+              </p>
+            </div>
+            <div className="cross-link-row">
+              <a href={getRouteHref('about')} className="cross-link-btn">
+                About &amp; Leadership
+                <ArrowRight size={15} />
+              </a>
+              <a href={getRouteHref('outcomes')} className="cross-link-btn is-secondary">
+                Career Outcomes
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function SiteFooter() {
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 420);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <>
       <footer className="site-footer">
         <div className="container footer-inner">
           <div className="footer-top">
@@ -297,12 +399,11 @@ export function LeadershipContactAndFooter() {
             </div>
 
             <nav aria-label="Footer navigation" className="footer-nav">
-              {NAV_LINKS.map((link) => (
-                <a key={link.href} href={link.href}>
+              {FOOTER_LINKS.map((link) => (
+                <a key={link.route} href={getRouteHref(link.route)}>
                   {link.label}
                 </a>
               ))}
-              <a href="#contact">Contact</a>
             </nav>
           </div>
 
